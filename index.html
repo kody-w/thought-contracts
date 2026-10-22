@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thought Contracts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%276%27 fill=%27%232a78d6%27/%3E%3C/svg%3E">
+<meta name="description" content="Thought Contracts, RAPP paper part 3 after Frame Chains and Living Holograms: how a living hologram reacts to its surroundings in real time.">
+<link rel="canonical" href="https://kody-w.github.io/thought-contracts/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thought Contracts · How a living hologram reacts to its surroundings in real time">
+<meta name="twitter:title" content="Thought Contracts · How a living hologram reacts to its surroundings in real time">
+<meta property="og:description" content="RAPP paper, part 3. A thought contract is how a living hologram reacts to its surroundings as they change: files arrive or leave, a reader returns what was written, and the next turn is already different.">
+<meta property="og:url" content="https://kody-w.github.io/thought-contracts/">
+<meta property="og:image" content="https://kody-w.github.io/thought-contracts/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kody-w.github.io/thought-contracts/assets/share.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  --bg: #fcfcfb; --ink: #0b0b0b; --muted: #52514e; --rule: #e3e1dc; --panel: #f3f2ee; --accent: #2a78d6; --on-accent: #ffffff;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #34332f; --panel: #232321; --accent: #3987e5; --on-accent: #0b0b0b; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #34332f; --panel: #232321; --accent: #3987e5; --on-accent: #0b0b0b; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 96px; }
+header { border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 28px; }
+.kicker { font: 600 13px/1.4 var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+h1 { font: 700 clamp(44px, 9vw, 76px)/0.98 var(--display); letter-spacing: -0.01em; margin: 0 0 16px; text-wrap: balance; }
+.dek { font-size: 21px; line-height: 1.45; color: var(--muted); margin: 0 0 16px; max-width: 34em; }
+.meta { font: 500 14px/1.4 var(--display); color: var(--muted); margin: 0 0 6px; }
+.subtitle { font: 600 clamp(24px, 4.4vw, 34px)/1.15 var(--display); margin: 0 0 16px; text-wrap: balance; }
+p { max-width: 40em; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.big { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; min-height: 44px; padding: 10px 20px; font: 600 17px/1.4 var(--display); margin: 8px 0 18px; }
+.card { border-top: 1px solid var(--rule); padding: 14px 0; }
+.card a { font: 600 19px/1.3 var(--display); text-decoration: none; }
+.card p { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+footer { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 18px; font: 14px/1.5 var(--display); color: var(--muted); }
+@media (max-width: 520px) { body { font-size: 17px; } .dek { font-size: 19px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">RAPP paper · part 3</p>
+  <h1>Thought Contracts</h1>
+  <p class="subtitle">How a living hologram reacts to its surroundings in real time</p>
+  <p class="dek">A thought contract is how a living hologram thinks and reacts to its surroundings as they
+  change, during the conversation. Files arrive or leave, a reader returns what was written, and the next turn is
+  already different.</p>
+  <p class="meta">Part 3 of Frame Chains → Living Holograms → Thought Contracts.</p>
+  <p class="meta">Kody Wildfeuer · RapterBox LLC · First public disclosure: 2026-10-22</p>
+</header>
+<p>A living hologram's abilities are plain agent files it reads fresh on every turn. A writer's description
+teaches the caller, its schema shapes the thought, its <code>perform()</code> adds structure, and a separate
+reader returns it to the next turn; the two never call each other. Presence is ability: in one observation,
+taking the memory pair out of the open RAPP Brainstem made the same running process forget how to remember,
+while everything it had saved stayed where it was. It works like the way we think.</p>
+<p><a class="big" href="paper.html">Read the paper</a></p>
+<div class="card">
+  <a href="paper.html">The paper</a>
+  <p>One page, with six small animations for readers who would rather watch: a hologram reshaping as files come and go, the caller reading labels, MCP and RAPP side by side, writer and reader sharing one store, presence as ability, and the thought as one lap. It ends with an honest account of what runs today and what does not.</p>
+</div>
+<div class="card">
+  <a href="https://kody-w.github.io/living-holograms/paper.html">Part 2: Living Holograms</a>
+  <p>Steerable, verifiable data objects: lenses, tiles and replay.</p>
+</div>
+<div class="card">
+  <a href="https://kody-w.github.io/frame-chains/paper.html">Part 1: Frame Chains</a>
+  <p>How an AI estate's history became verifiable state on signed, content-addressed frame chains.</p>
+</div>
+<div class="card">
+  <a href="https://github.com/kody-w/thought-contracts">Source repository</a>
+  <p>The paper and <code>scripts/check.mjs</code>, a dependency-free Node check of the paper's sections, citations, links and share card.</p>
+</div>
+<footer>© 2026 RapterBox LLC · substrate: <a href="https://github.com/kody-w/rapp-1">rapp/1</a></footer>
+</main>
+</body>
+</html>

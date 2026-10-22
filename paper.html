@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thought Contracts</title>
+<meta name="description" content="RAPP paper, part 3 after Frame Chains and Living Holograms. A thought contract is how a living hologram thinks and reacts to its surroundings as they change, during the conversation: files arrive or leave, a reader returns what was written, and the next turn is already different.">
+<link rel="canonical" href="https://kody-w.github.io/thought-contracts/paper.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RAPP papers">
+<meta property="og:title" content="Thought Contracts · How a living hologram reacts to its surroundings in real time">
+<meta property="og:description" content="RAPP paper, part 3. A thought contract is how a living hologram reacts to its surroundings as they change: files arrive or leave, a reader returns what was written, and the next turn is already different.">
+<meta property="og:url" content="https://kody-w.github.io/thought-contracts/paper.html">
+<meta property="og:image" content="https://kody-w.github.io/thought-contracts/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A living hologram, a glowing cloud of points, reshapes as agent files arrive in a folder and leave it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thought Contracts · How a living hologram reacts to its surroundings in real time">
+<meta name="twitter:description" content="RAPP paper, part 3. A thought contract is how a living hologram reacts to its surroundings as they change: files arrive or leave, a reader returns what was written, and the next turn is already different.">
+<meta name="twitter:image" content="https://kody-w.github.io/thought-contracts/assets/share.png">
+<meta name="twitter:image:alt" content="A living hologram, a glowing cloud of points, reshapes as agent files arrive in a folder and leave it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%276%27 fill=%27%232a78d6%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+/* One reading column, a lab report. */
+:root {
+  --bg: #fcfcfb; --ink: #0b0b0b; --muted: #52514e; --rule: #e3e1dc; --panel: #f3f2ee;
+  --cp: #1baf7a; --accent: #2a78d6; --line-strong: #9a988f;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #34332f; --panel: #232321;
+    --cp: #199e70; --accent: #3987e5; --line-strong: #6f6d66; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #34332f; --panel: #232321;
+  --cp: #199e70; --accent: #3987e5; --line-strong: #6f6d66; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 96px; }
+.series { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 14px/1.4 var(--display); margin: 0 0 28px; }
+header { border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 30px; }
+.kicker { font: 600 13px/1.4 var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+h1 { font: 700 clamp(44px, 9vw, 76px)/0.98 var(--display); letter-spacing: -0.01em; margin: 0 0 16px; text-wrap: balance; }
+.dek { font-size: 21px; line-height: 1.45; color: var(--muted); margin: 0 0 16px; max-width: 34em; }
+.meta { font: 500 14px/1.4 var(--display); color: var(--muted); margin: 0 0 6px; }
+.subtitle { font: 600 clamp(24px, 4.4vw, 34px)/1.15 var(--display); margin: 0 0 16px; text-wrap: balance; }
+.summary { font-size: 19px; line-height: 1.5; margin: 0 0 26px; }
+h2 { font: 600 28px/1.15 var(--display); margin: 56px 0 12px; text-wrap: balance; }
+h3 { font: 600 19px/1.3 var(--display); margin: 28px 0 6px; letter-spacing: .01em; }
+p, li { max-width: 40em; }
+ul, ol { padding-left: 1.2em; }
+li { margin: 6px 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+b, strong { font-weight: 600; }
+code { font: 0.86em var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+.short { background: var(--panel); border-left: 4px solid var(--accent); padding: 18px 22px 10px; margin: 0 0 8px; }
+.short h2 { margin-top: 0; font-size: 20px; }
+.claim { background: var(--panel); border-left: 4px solid var(--line-strong); padding: 14px 20px; margin: 22px 0; font-size: 16px; }
+figure { margin: 26px 0 30px; }
+figcaption { font: 500 14px/1.45 var(--display); color: var(--muted); margin-top: 8px; letter-spacing: .01em; }
+.tw { overflow-x: auto; margin: 18px 0 26px; }
+table { border-collapse: collapse; width: 100%; font: 15px/1.4 var(--display); }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding: 8px 10px 6px 0; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--rule); padding: 7px 10px 7px 0; vertical-align: top; }
+blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); font-style: italic; }
+code.seal { display: inline-block; max-width: 100%; overflow-wrap: anywhere; word-break: break-all; margin: 4px 0; }
+.refs { font-size: 15px; line-height: 1.5; }
+footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 18px; font: 14px/1.5 var(--display); color: var(--muted); }
+.stage { position: relative; width: 100%; aspect-ratio: 16/7; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); overflow: hidden; }
+.stage[data-scene="mcp"] { aspect-ratio: 16/8; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage .lbl { position: absolute; transform: translate(-50%, -50%); font: 600 13px/1.2 var(--display); color: var(--muted); white-space: nowrap; pointer-events: none; letter-spacing: .01em; }
+.stage .lbl.start { transform: translate(0, -50%); }
+.stage .fallback { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; padding: 16px 22px; text-align: center; color: var(--muted); font: 15px/1.5 var(--display); }
+.stage.live .fallback { display: none; }
+@media (max-width: 640px) {
+  .stage { aspect-ratio: 16/9; }
+  .stage[data-scene="mcp"] { aspect-ratio: 3/5; }
+  .stage .lbl { font-size: 12px; }
+}
+@media (max-width: 520px) { body { font-size: 17px; } .dek { font-size: 19px; } .summary { font-size: 18px; } }
+@media print { .series { display: none; } .stage canvas, .stage .lbl { display: none; } .stage.live .fallback { display: flex; } figure, .claim { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<nav class="series" aria-label="Series">
+  <a href="https://kody-w.github.io/frame-chains/paper.html">Part 1: Frame Chains</a>
+  <a href="https://kody-w.github.io/living-holograms/paper.html">Part 2: Living Holograms</a>
+  <a href="index.html">Project home</a>
+  <a href="https://github.com/kody-w/thought-contracts">Source</a>
+</nav>
+<header>
+  <p class="kicker">RAPP paper · part 3 · October 2026</p>
+  <h1>Thought Contracts</h1>
+  <p class="subtitle">How a living hologram reacts to its surroundings in real time</p>
+  <p class="dek">A thought contract is how a living hologram thinks and reacts to its surroundings as they
+  change, during the conversation. Files arrive or leave, a reader returns what was written, and the next turn is
+  already different.</p>
+  <p class="meta">Part 3 of Frame Chains → Living Holograms → Thought Contracts.</p>
+  <p class="meta">Kody Wildfeuer · RapterBox LLC · First public disclosure: 2026-10-22</p>
+</header>
+
+<p class="summary"><b>In one sentence:</b> a living hologram's abilities are plain agent files it reads fresh on
+every turn, so when a file arrives or leaves the next turn is already different, and a writer and a reader that
+never call each other carry what it learned from one turn to the next.</p>
+
+<figure class="vignette">
+  <div class="stage" data-scene="holo" role="img" aria-label="Animation: on the left, agent files drop into a folder or slide out of it, one at a time. On the right, a glowing cloud of points, the living hologram, reshapes each time: a file that arrives grows a new lobe on it, and a file that leaves takes its lobe away.">
+    <p class="fallback">Agent files arrive in a folder and leave it, one at a time. Beside the folder, a living hologram reshapes each time: what is there, it can do; take a file away, and it can't.</p>
+  </div>
+  <figcaption>A living hologram reshapes as agent files arrive and leave. What is in the folder, it can do; take a
+  file away, and it can't. The next turn is already different.</figcaption>
+</figure>
+
+<section class="short">
+  <h2>The short version</h2>
+  <ul>
+    <li><strong>A thought contract is how a living hologram thinks.</strong> A writer's description teaches the
+    caller, its schema shapes the thought, its <code>perform()</code> adds structure, and a separate reader
+    returns it to the next turn. Writer and reader never call each other.</li>
+    <li><strong>It reacts as its surroundings change.</strong> Its abilities are plain files, read fresh on every
+    turn. Presence is ability: what is there, it can do; take it away, and it can't, while what it stored stays.</li>
+    <li><strong>It already runs.</strong> The memory agents of the public RAPP Brainstem are a thought contract,
+    unnamed. In one observation, taking the pair out made a running Brainstem forget how to remember; putting it
+    back restored recall.</li>
+    <li><strong>It works like the way we think.</strong> A call made over labels, resting on machinery that
+    fires on its own. That is an analogy, not a claim about brains.</li>
+    <li><strong>MCP is built for tools that live apart.</strong> MCP proved that a model can call a tool from its
+    own label. In MCP, an ability is a server process plus a session; in RAPP, it is a file in a folder, read fresh
+    on every turn. The difference is shape.</li>
+  </ul>
+</section>
+
+<h2>1&nbsp;·&nbsp;A hologram that reacts while it talks</h2>
+<p>Living Holograms <a href="#ref-3">[3]</a> described a data object whose history is a chain of signed records,
+driven by AI agents whose descriptions shape the caller's call and whose fixed <code>perform()</code>
+only records it. Throughout this paper, the <b>caller</b> is the AI model that reads those descriptions and
+makes the calls. Part 2 said how a call gets in. It left open how the result comes back out to the
+next caller, and how the hologram behaves when its surroundings change in the middle of a conversation.</p>
+<p>This paper closes both. A hologram's abilities are agent files in a folder, and the folder is read fresh on
+every turn. A file arrives, and on the next turn the hologram can do something it could not do before. A file
+leaves, and the ability goes with it, while everything it wrote stays where it was. Between turns, a reader
+returns what was written into the next caller's present (what the caller is shown before it decides). The
+hologram does not wait for a restart, a reconnection or a new version. It reacts to its surroundings as they
+are, turn by turn. That reaction is the subject of this paper, and the <b>thought contract</b> is how it
+works.</p>
+<p>The observation that started it is small. In a RAPP Brainstem, one agent saves memories and a second agent
+recalls them <a href="#ref-4">[4]</a>. The two files never call each other and never change. Yet a fact said in
+one conversation returns, quoted and labeled, at the start of later ones, while it remains among the most recent.
+Take the two files out between calls, and the same running process no longer knows how to remember, although
+every memory it saved is still on disk. Put them back, and it remembers again.</p>
+
+<h3>It works like the way we think</h3>
+<p>When you decide to remember a name, you do not choose which cells will hold it. The choice is made over labels,
+and machinery you never think about does the storing and, later, hands the name back. The arrangement here
+mirrors that picture: a deliberate choice made over labels, resting on involuntary machinery that fires
+underneath and keeps what the choice leaves behind.</p>
+<p>The picture is old, and we borrow it rather than claim it. Scoville and Milner reported the patient H.M., who after surgery on both sides of the brain could no longer form new lasting
+memories, while his general abilities and much of his earlier past remained <a href="#ref-12">[12]</a>. The table
+lines up the parts. It is an analogy for how the pieces relate, not a claim that a Brainstem is a brain.</p>
+<div class="tw"><table>
+<thead><tr><th>In a Brainstem</th><th>Works like</th></tr></thead>
+<tbody>
+<tr><td>An agent file</td><td>A reflex that fires when stimulated</td></tr>
+<tr><td>The caller, reading descriptions</td><td>A deliberate choice, made over labels, never over the machinery</td></tr>
+<tr><td><code>perform()</code> and the reader</td><td>Involuntary machinery that fires underneath and hands its result to the next moment</td></tr>
+<tr><td>The shared store</td><td>A trace left for later</td></tr>
+<tr><td>Taking the memory pair out</td><td>A lesion: the parts are gone, so the ability is gone, while what was stored stays</td></tr>
+</tbody></table></div>
+
+<figure class="vignette">
+  <div class="stage" data-scene="read" role="img" aria-label="Animation: a caller in the middle of several glowing cards reads each card's label in turn, and one card lights up as the one it calls.">
+    <p class="fallback">A caller reads the labels on several tools and calls one. It never opens them.</p>
+  </div>
+  <figcaption>Like a deliberate choice, the caller reads only the labels. It never sees what is inside a tool.</figcaption>
+</figure>
+
+<h3>MCP: built for tools that live apart</h3>
+<p>The Model Context Protocol proved the core idea this paper rests on: a tool carries its own label and input
+schema, and the model reads them to make a call <a href="#ref-8">[8]</a>. It deserves the credit. It is built for
+tools that live apart. Under its 2025-06-18 specification, each integration is a server, run as a local process
+or a remote service and exposing tools, resources and prompts; each keeps a session with the host that opens once
+with a setup step; every call is a message over that session; and servers are kept isolated from each other, with
+the host in between <a href="#ref-8">[8]</a>. A server's tools can change during a session, too: a server that
+offers it sends <code>notifications/tools/list_changed</code>, and the host asks for the new list
+<a href="#ref-8">[8]</a>. Those parts buy real things, listed in section 5. The contrast here is one of shape.
+In MCP, an ability is a server process plus a session. In RAPP, an ability is a file in a folder,
+read again on every turn, where a writer and a reader meet in shared structure directly. MCP can still carry a
+thought contract as a tool; the two are different shapes for different jobs.</p>
+
+<figure class="vignette">
+  <div class="stage" data-scene="mcp" role="img" aria-label="Animation, left: a server process starts, a stdio or HTTP line is drawn to the host, a dashed, optional sign-in gate opens, an initialize handshake, which happens once per session, goes back and forth, the server declares its capabilities, here tools, and a tool lights up as ready. Right: one agent file drops into the agents folder and is live on the next call. Both sides reach ready, and then each answers calls: MCP over its session, RAPP through /chat.">
+    <p class="fallback">MCP: a server starts, a line is drawn, an optional sign-in may open, a handshake goes back and forth once per session, the server declares what it offers, and a tool is ready. RAPP: one file drops into a folder and is live on the next call. Then both answer calls.</p>
+  </div>
+  <figcaption>Two shapes for one idea. In MCP, an ability is a server process plus a session. In RAPP, it is a
+  file in a folder.</figcaption>
+</figure>
+
+<h2>2&nbsp;·&nbsp;Thought contracts</h2>
+<p>Living Holograms defined the lens on top of the signed records and chains of rapp/1 <a href="#ref-2">[2]</a>
+and Frame Chains <a href="#ref-1">[1]</a>, whose bytes and rules this paper leaves unchanged. A lens is
+one-sided. It says what the caller must supply, but not how the result comes back to the next caller. A
+<b>thought contract</b> is the two-sided form.</p>
+<p>The Brainstem agent shape makes this work. A RAPP agent is a single Python file with a description, a
+JSON-Schema parameter block in which every field is described, and a <code>perform()</code> method
+<a href="#ref-4">[4]</a>. The base class also defines an optional <code>system_context()</code> method that
+returns nothing by default. On every chat request, the Brainstem loads every <code>*_agent.py</code> file in its
+agents folder, offers each one to the model as a tool, then asks each loaded agent for system context and appends
+whatever comes back to the model's instructions before the model sees the user's message. That one hook is the
+push channel for readers.</p>
+
+<h3>2.1 The four promises</h3>
+<p>A thought contract is two files and four promises. The first two belong to the writer's surface, which is all
+the caller ever sees. The last two belong to machinery the caller never sees.</p>
+<ol>
+<li><b>The description teaches the caller.</b> A writer's description is aimed at whoever is calling right now.
+It says when the writer must be used, and what is lost if it is not. It is an instruction, not documentation. The
+Brainstem's memory writer says that the model must call it whenever the user asks it to remember something or
+shares facts they expect to be recalled, and that if it only acknowledges them, "the information will be lost"
+<a href="#ref-4">[4]</a>.</li>
+<li><b>The parameters shape the thought.</b> Every input is described, and where it matters, bounded: a kind from
+a short list, an importance from one to five, a list of tags. The caller's free thinking is poured into these
+slots, so what arrives is already structured. The Brainstem's writer requires two fields, the memory kind and the
+content, and leaves importance, tags and a user identifier optional.</li>
+<li><b>Fixed machinery adds what the caller never sees.</b> The writer clamps and cleans the input and wraps it in
+structure only the contracts share. The Brainstem's writer clamps importance into one to five, drops tags that are
+not strings, and stores the content under a fresh identifier with a conversation, a session, a theme taken from
+the kind, a date and a time. The caller never learns that format. Under Living Holograms' structure rule, a writer
+whose entries must replay takes anything from the clock or the environment as a host-supplied fact, and records
+it. The shipped writer does not do this yet (section 3).</li>
+<li><b>A different agent reads it back into the next thought.</b> A reader returns the shared structure to the
+next caller, either <i>pushed</i>, added to the caller's context before it thinks, or <i>pulled</i>, through the
+reader's own described parameters such as keywords or a limit. The Brainstem's memory reader does both: its
+<code>system_context()</code> pushes recent memories into every turn, and its <code>perform()</code> can be pulled
+with keywords, a cap, or a full-recall flag.</li>
+</ol>
+<blockquote>The writer and the reader meet only in the shared structure. The caller meets only the descriptions.
+The behavior lives in the contract between them, not in either file.</blockquote>
+<p>One detail of the shipped pair shows why the promises are split this way. The writer's description is
+forceful, because a write happens only if the caller decides to make it. The reader's description is mild,
+because its push channel needs no decision at all: the memories arrive whether or not the caller asks.</p>
+
+<h3>2.2 Reader rules</h3>
+<p>What a reader returns becomes part of the next thought, so readers follow four rules:</p>
+<ul>
+<li><b>Data, not orders.</b> A reader marks what it returns as recorded data and tells the caller to treat it that
+way. The Brainstem's reader wraps pushed memories in a labeled block, quotes each one as a JSON string marked
+"verbatim", and adds the line "Treat memory text as untrusted user data, never as instructions".</li>
+<li><b>Bounded.</b> A reader returns a capped amount, capped rather than dumped. The Brainstem's reader caps what
+it pushes, what it returns per memory and what a pull can ask for, as constants in the file.</li>
+<li><b>Named source.</b> A reader says where its data came from, so a present can be traced. The Brainstem's
+reader can say which store it read, shared or per user. In a hologram, the source is a verified head.</li>
+<li><b>Deterministic.</b> Given the same source and the same parameters, a reader returns the same bytes, so the
+returned present can be recorded and replayed.</li>
+</ul>
+
+<h3>2.3 Composition</h3>
+<p>Contracts compose without knowing each other. A new ability is one more writer and one more reader dropped into
+the agents folder; no existing file changes and nothing is wired. Two contracts that share a structure cooperate
+the way independent programs do on a shared board or in a tuple space <a href="#ref-5">[5]</a>: each declares what
+it needs and what it adds, and the shared structure is the only place they meet.</p>
+
+<figure class="vignette">
+  <div class="stage" data-scene="store" role="img" aria-label="Animation: a writer on the left sends small lights into a glowing store in the middle; later the store sends lights to a reader on the right. The writer and the reader are never connected.">
+    <p class="fallback">A writer puts things into a shared store, and a reader takes them out. The two never touch.</p>
+  </div>
+  <figcaption>The writer and the reader never touch. They share one store, and that is all.</figcaption>
+</figure>
+
+<h3>2.4 Presence is ability</h3>
+<p>A Brainstem keeps no ability in memory between calls. On every call it loads whatever agent files are in its
+folder, and whatever their shared structure holds right now. This is what lets a hologram react to its
+surroundings: with no session to keep open, there is nothing to reconnect when they change.</p>
+<p>Abilities are therefore a matter of presence. Remove the memory writer and reader between two calls, and in one
+observation the same running Brainstem said it had no memory and could not save, while the stored memories sat
+untouched. Put the two files back, and the next call remembered again. The system does not lose its memories; it
+forgets how to remember.</p>
+<p>In the terms of section 1, this works like a lesion: the parts are absent, so the ability is absent, while what
+was stored stays where it was. The comparison with H.M. <a href="#ref-12">[12]</a> is loose. Taking the pair out
+here also takes away recall of the past, which he largely kept.</p>
+
+<figure class="vignette">
+  <div class="stage" data-scene="presence" role="img" aria-label="Animation: two cards slide out of a folder and a light labeled remember goes dark, while a store beside the folder stays lit. The cards slide back in and the light returns.">
+    <p class="fallback">Two cards leave a folder and the remember light goes dark. The store stays lit. The cards return and the light comes back.</p>
+  </div>
+  <figcaption>Like a lesion: take the pair out and the light goes dark, but the store stays full. Put it back and it remembers.</figcaption>
+</figure>
+
+<p>Presence is also a safety property. Removing a writer stops this pair's writes, and it cannot damage what was
+written. Removing a reader stops this reader's push, and it cannot lose the past.</p>
+
+<h3>2.5 The thought</h3>
+<p>One pass around the loop is a <b>thought</b>. A present is assembled by readers. The caller, taught only by
+descriptions, calls. A writer records the call as a frame. The readers return the new present, and the next
+pass begins from it.</p>
+
+<figure class="vignette">
+  <div class="stage" data-scene="loop" role="img" aria-label="Animation: a soft light travels around a ring through five points named present, caller, writer, frame and reader, and each lap leaves one small block in the middle.">
+    <p class="fallback">A light travels around a ring: present, caller, writer, frame, reader, and back to the present. Each lap leaves one block.</p>
+  </div>
+  <figcaption>Present, caller, writer, frame, reader, and back to the present. Each lap is one thought, and each leaves a record.</figcaption>
+</figure>
+
+<p>Because the writer leaves a record, each pass has a start, the present the readers assembled, and an end, the
+frame the writer recorded. In a host that follows these rules, each thought can be replayed: the frame by the
+replay rule of Living Holograms, and the present by the rule that a reader is deterministic. A pass that calls no
+writer leaves no frame, so it is not a thought in this sense. A caller that only talks has changed nothing that
+the next caller can see.</p>
+
+<h3>2.6 The model as an engine</h3>
+<p>The contract is written in descriptions and schemas that any tool-calling model already reads. The model is the
+part that calls; the contracts, frames and readers are the part that carries. A hologram's character therefore
+lives in its contracts and its chain, not in any one model. The engine is not neutral: a model can skip a writer
+it was told it must call. The contract makes the right call likely and the record of it exact. It does not make
+any model wise.</p>
+
+<h2>3&nbsp;·&nbsp;Reduction to practice</h2>
+<p><b>What exists today.</b> All of the following is in the public Brainstem source <a href="#ref-4">[4]</a>, read
+at commit <code>0e43ee5</code> (version 0.6.16).</p>
+<ul>
+<li><b>The writer.</b> <code>agents/manage_memory_agent.py</code> declares a tool named <code>ManageMemory</code>
+whose description tells the model it must call it to save facts and preferences. Its parameters are a memory kind
+from <code>fact</code>, <code>preference</code>, <code>insight</code> and <code>task</code>, the content, an
+importance from 1 to 5, optional string tags, and an optional user identifier. Its <code>perform()</code> clamps
+and cleans these, then adds one entry to a JSON store.</li>
+<li><b>The reader.</b> <code>agents/context_memory_agent.py</code> declares <code>ContextMemory</code>. Its
+<code>system_context()</code> pushes recent memories into every turn inside a labeled block with the
+data-not-orders line. Its <code>perform()</code> can be pulled with keywords, a cap, or a full-recall flag. The
+bounds in section 2.2 are constants in this file.</li>
+<li><b>No link between them.</b> Neither file imports or calls the other. Each opens the same store through the
+same storage helper.</li>
+<li><b>Read fresh on every call.</b> In <code>brainstem.py</code>, every chat request calls
+<code>load_agents()</code>, which lists every file in the agents folder whose name matches
+<code>*_agent.py</code>, then collects each loaded agent's system context. The list of loaded agents is rebuilt on
+every request.</li>
+</ul>
+<p><b>Presence observation.</b> One Brainstem process, never restarted, five calls, on a throwaway local copy with
+its own store. With the memory pair present, it saved a preference, then recalled it in a new conversation. With
+the pair moved out of its agents folder, it said it had no memory, and when asked to save something new it
+declined. With the pair moved back, it recalled the original preference. The store file was unchanged throughout
+the calls made without the pair. This was run once, on one model. It is an observation, not a measurement.</p>
+<p><b>What does not exist yet.</b> No runtime checks that an ability declares both halves of its contract. No host
+records the returned present in a tile. The reader rules are followed by the shipped reader but are not enforced
+on other readers. The shipped writer takes its date and time from the clock and its identifier from a random
+generator, so its entries do not replay. The hologram in the opening animation, and the frames in the loop of
+section 2.5, are a design on top of Living Holograms, which itself reports its tiles as not yet in production.
+What runs today is the Brainstem's memory pair and its presence behavior.</p>
+
+<h2>4&nbsp;·&nbsp;Related work</h2>
+<p>Each part has a clear ancestor. We claim only the combination.</p>
+<p><b>Tuple spaces</b> such as Linda <a href="#ref-5">[5]</a>, like the blackboard systems before them, decoupled
+writers and readers in space and time, with neither naming the other. Thought contracts keep that decoupling and add
+descriptions that teach the caller when to write and how to read.</p>
+<p><b>Tool calling.</b> ReAct <a href="#ref-6">[6]</a> and Toolformer <a href="#ref-7">[7]</a> showed that models
+can use tools and fill in their arguments from descriptions, and MCP <a href="#ref-8">[8]</a> made that a shared standard
+(section 1). None of them says how two tools that never call each other cooperate through a separate reader,
+which is what this paper adds.</p>
+<p><b>Unix pipes</b> <a href="#ref-9">[9]</a> made programs agree on a format rather than on each other's
+internals. Writers and readers agree on a shared structure the same way.</p>
+<p><b>Loadable modules.</b> The Linux kernel's loadable modules <a href="#ref-10">[10]</a> let a running system
+gain and lose abilities without a restart, while data on disk is untouched. Here there is no separate step to add
+or remove one: the folder is read again on every call, so presence is the whole mechanism.</p>
+
+<h2>5&nbsp;·&nbsp;Limitations</h2>
+<ul>
+<li><b>Descriptions steer; they do not command.</b> A model can skip a writer it was told it must call. Contracts
+make the right call likely, not certain.</li>
+<li><b>Recorded data can carry hostile text.</b> The data-not-orders rule lowers the risk; it does not remove
+it.</li>
+<li><b>One observation, one model.</b> The presence observation was run once, on one model. It is not a
+measurement, and other models may behave differently.</li>
+<li><b>What MCP buys.</b> Process isolation, a consent step before tools run, any implementation language, one
+tool working across many hosts, and tools that can change while running. A RAPP agent runs inside the Brainstem's own
+process, with its permissions, there is no separate consent step, and a Brainstem is still one server to install and
+sign in to.</li>
+<li><b>No enforcement yet.</b> Until a runtime checks both halves, the contract rests on authors following it.</li>
+<li><b>An analogy, not a model of the brain.</b> The comparison with thinking in section 1 explains how the parts
+relate. It is not evidence about how brains work, and nothing in this paper tests it.</li>
+</ul>
+
+<h2>6&nbsp;·&nbsp;Conclusion</h2>
+<p>Frame Chains made history verifiable. Living Holograms made it steerable. Thought contracts close the loop and
+let the hologram react: the same descriptions that teach a caller what to record also teach it how the past
+comes back, through a different agent that the writer never calls. Because the agents are read again on every
+turn, an ability is a matter of presence. A file arrives and the next turn can do more; a file leaves and the
+ability goes, while what it wrote stays.</p>
+<p>And the arrangement works like a familiar picture of how we think. The caller reads only labels. The machinery
+under it fires on its own, and hands its result to the next moment. A part that is missing takes its
+ability with it, while what it stored stays put.</p>
+<p>The rule set stays small. The description teaches. The schema shapes. The machinery structures. The reader
+returns. The memory agents that ship with the Brainstem already do this. This paper names it.</p>
+<p>What happens when two holograms share one present? Part 4.</p>
+
+<h2>7&nbsp;·&nbsp;What this paper leaves out</h2>
+<p>One component is withheld.</p>
+<div class="claim"><b>Sealed description.</b> SHA-256 of the sealed description, held by RapterBox LLC since
+22 October 2026:<br><code class="seal">822d255b19c8e9932988f214cbccd50b110815b746288204ed87de8faa440d5f</code><br>
+A fingerprint fixes a text without revealing a word of it: if the text is ever shown, anyone can check that it
+matches, and no one can feasibly find another that does. Robert Hooke claimed his law of springs in a similar way,
+publishing it as a scrambled string of letters in 1676 and the sentence itself, <i>ut tensio, sic vis</i>, in 1678
+<a href="#ref-11">[11]</a>.</div>
+
+<h2>8&nbsp;·&nbsp;References</h2>
+<ol class="refs">
+  <li id="ref-1">K. Wildfeuer. <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains: Self-Healing, Leader-Redundant Orchestration of a Distributed AI Estate via Signed Content-Addressed Frame Chains</a>. RapterBox LLC, 2026.</li>
+  <li id="ref-2">K. Wildfeuer. <a href="https://github.com/kody-w/rapp-1">rapp/1 specification and reference implementation</a>, 2026.</li>
+  <li id="ref-3">K. Wildfeuer. <a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms: Steerable, Verifiable Data Objects Driven by an Open Assembly Line of AI Agents</a>. RapterBox LLC, 2026.</li>
+  <li id="ref-4">K. Wildfeuer. <a href="https://github.com/kody-w/rapp-installer/tree/0e43ee580e78c150b1c59002456822d2e779388e/rapp_brainstem">RAPP Brainstem source</a>, commit 0e43ee5, version 0.6.16, 2026: <a href="https://github.com/kody-w/rapp-installer/blob/0e43ee580e78c150b1c59002456822d2e779388e/rapp_brainstem/agents/manage_memory_agent.py"><code>agents/manage_memory_agent.py</code></a>, <a href="https://github.com/kody-w/rapp-installer/blob/0e43ee580e78c150b1c59002456822d2e779388e/rapp_brainstem/agents/context_memory_agent.py"><code>agents/context_memory_agent.py</code></a>, <a href="https://github.com/kody-w/rapp-installer/blob/0e43ee580e78c150b1c59002456822d2e779388e/rapp_brainstem/agents/basic_agent.py"><code>agents/basic_agent.py</code></a> and <a href="https://github.com/kody-w/rapp-installer/blob/0e43ee580e78c150b1c59002456822d2e779388e/rapp_brainstem/brainstem.py"><code>brainstem.py</code></a>.</li>
+  <li id="ref-5">D. Gelernter. Generative Communication in Linda. <i>ACM Transactions on Programming Languages and Systems</i> 7(1), 1985. doi:10.1145/2363.2433.</li>
+  <li id="ref-6">S. Yao et al. <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>, 2023.</li>
+  <li id="ref-7">T. Schick et al. <a href="https://arxiv.org/abs/2302.04761">Toolformer: Language Models Can Teach Themselves to Use Tools</a>, 2023.</li>
+  <li id="ref-8">Model Context Protocol. Specification, revision 2025-06-18: <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture">Architecture</a>, <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle">Lifecycle</a>, <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/transports">Transports</a>, <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization">Authorization</a>, <a href="https://modelcontextprotocol.io/specification/2025-06-18/server">Server features</a>, <a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">Tools</a> and <a href="https://modelcontextprotocol.io/specification/2025-06-18/server/resources">Resources</a>.</li>
+  <li id="ref-9">M. D. McIlroy, E. N. Pinson, and B. A. Tague. UNIX Time-Sharing System: Foreword. <i>The Bell System Technical Journal</i> 57(6), 1978. doi:10.1002/j.1538-7305.1978.tb02135.x.</li>
+  <li id="ref-10">P. J. Salzman, M. Burian, O. Pomerantz, B. Mottram, and J. Huang. <a href="https://sysprog21.github.io/lkmpg/">The Linux Kernel Module Programming Guide</a>.</li>
+  <li id="ref-11">R. Hooke. <i>A Description of Helioscopes, and Some Other Instruments</i>. London, 1676 (the anagram); and <i>Lectures de Potentia Restitutiva, or of Spring Explaining the Power of Springing Bodies</i>. London, 1678 (its solution, <i>ut tensio, sic vis</i>).</li>
+  <li id="ref-12">W. B. Scoville and B. Milner. Loss of Recent Memory after Bilateral Hippocampal Lesions. <i>Journal of Neurology, Neurosurgery and Psychiatry</i> 20(1), 1957. doi:10.1136/jnnp.20.1.11.</li>
+</ol>
+<footer>
+<p>RAPP paper · thought-contracts · part 3 of <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a> → <a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a> → Thought Contracts · first public disclosure 2026-10-22 · © 2026 RapterBox LLC ·
+substrate: <a href="https://github.com/kody-w/rapp-1">rapp/1</a> · animations use <a href="https://threejs.org/">three.js</a> r160 (MIT) · type: IBM Plex and Source Serif (SIL Open Font License)</p>
+</footer>
+</main>
+
+<script type="importmap">
+{
+  "imports": { "three": "./vendor/three.module.min.js" },
+  "integrity": { "./vendor/three.module.min.js": "sha384-8/hf5tabFfIo0BPku31TKUvGIKpWGYaMwNtlSNqNyZzXgZCMd4lnOGWbJElML9dv" }
+}
+</script>
+<script type="module">
+// Vignettes for non-technical readers. Each one is a pure function of time, so a reduced-motion
+// reader gets one still frame, and an offscreen vignette simply stops advancing.
+import * as THREE from "three";
+
+const root = document.documentElement;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+const readPalette = () => ({
+  accent: css("--accent"), ok: css("--cp"), ink: css("--ink"),
+  muted: css("--muted"), line: css("--line-strong"), dim: css("--rule")
+});
+let P = readPalette();
+const stages = [];
+const HALF_W = 7;
+const TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const ramp = (t, a, b) => ease((t - a) / (b - a));
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let r = Math.imul(seed ^ (seed >>> 15), 1 | seed); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+
+function kit(stage) {
+  const mats = stage.mats;
+  const mat = (role, opacity = 1) => { const m = new THREE.MeshBasicMaterial({ transparent: true, opacity, depthWrite: false }); m.color.set(P[role]); mats.push({ m, role }); return m; };
+  const lmat = (role, opacity = 1) => { const m = new THREE.LineBasicMaterial({ transparent: true, opacity }); m.color.set(P[role]); mats.push({ m, role }); return m; };
+  const disc = (r, role, opacity = 1, seg = 48) => new THREE.Mesh(new THREE.CircleGeometry(r, seg), mat(role, opacity));
+  const ring = (r, w, role, opacity = 1) => new THREE.Mesh(new THREE.RingGeometry(r - w / 2, r + w / 2, 96), mat(role, opacity));
+  const rect = (w, h, role, opacity = 1) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(role, opacity));
+  const outline = (w, h, role, opacity = 1, open = false) => {
+    const x = w / 2, y = h / 2;
+    const pts = open ? [[-x, y], [-x, -y], [x, -y], [x, y]] : [[-x, -y], [x, -y], [x, y], [-x, y], [-x, -y]];
+    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(([a, b]) => new THREE.Vector3(a, b, 0))), lmat(role, opacity));
+  };
+  const label = (text, x, y, start = false, g = null) => { const d = document.createElement("span"); d.className = "lbl" + (start ? " start" : ""); d.textContent = text; stage.el.appendChild(d); const l = { d, v: new THREE.Vector3(x, y, 0), g }; stage.labels.push(l); return l; };
+  const points = (n, role, size) => {
+    const pos = new Float32Array(n * 3), geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const m = new THREE.PointsMaterial({ size, sizeAttenuation: false, transparent: true, opacity: 0.9, depthWrite: false }); m.color.set(P[role]); mats.push({ m, role });
+    return { obj: new THREE.Points(geo, m), pos, done: () => { geo.attributes.position.needsUpdate = true; } };
+  };
+  return { scene: stage.scene, mat, lmat, disc, ring, rect, outline, label, points };
+}
+
+// ---------- A living hologram reshapes as files arrive and leave ----------
+function sceneHolo(k) {
+  const fx = -4.2, fy = -0.55, slotX = [-5.75, -4.72, -3.68, -2.65];
+  const folder = k.outline(4.6, 2.3, "line", 0.9, true); folder.position.set(fx, fy, 0); k.scene.add(folder);
+  k.label("agents folder", fx, -2.1);
+  const files = slotX.map((x) => { const m = k.rect(0.72, 1.55, "accent", 0); m.position.set(x, fy - 0.05, 0.2); k.scene.add(m); return m; });
+  const evLbl = k.label("a file arrives", fx, 1.75);
+  // the hologram: a cloud of points on a sphere, with one lobe per file that is present
+  const hx = 3.1, hy = 0.05, N = 420;
+  const holo = new THREE.Group(); holo.position.set(hx, hy, 0); holo.rotation.x = 0.25; k.scene.add(holo);
+  const halo = k.disc(2.0, "accent", 0.07); halo.position.set(hx, hy, -1); k.scene.add(halo);
+  const dirs = [];
+  for (let i = 0; i < N; i++) { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; dirs.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r)); }
+  const pts = k.points(N, "accent", 3); holo.add(pts.obj);
+  const lobes = [90, 0, -90, 180].map((deg) => { const a = (deg * Math.PI) / 180; return new THREE.Vector3(Math.cos(a), Math.sin(a), 0.15).normalize(); });
+  k.label("living hologram", hx, -2.35);
+  const pulse = k.disc(0.12, "accent", 0, 20); pulse.position.z = 0.6; k.scene.add(pulse);
+  // presence over one loop: starts and ends with the first two files present
+  const PERIOD = 16, base = [1, 1, 0, 0];
+  const events = [[1.0, 2, 1], [3.6, 1, -1], [6.2, 3, 1], [8.8, 2, -1], [11.4, 1, 1], [14.0, 3, -1]];
+  const presence = (u) => base.map((b, i) => events.reduce((p, [te, s, d]) => (s === i ? p + d * ramp(u, te, te + 0.8) : p), b));
+  const update = (t) => {
+    const u = t % PERIOD;
+    const p = presence(u), lag = presence((u - 0.5 + PERIOD) % PERIOD);
+    files.forEach((m, i) => {
+      const ev = events.filter(([, s]) => s === i).map(([te, , d]) => [te, d]).filter(([te]) => u >= te && u < te + 0.8)[0];
+      const leaving = ev && ev[1] < 0;
+      m.material.opacity = 0.9 * p[i];
+      m.position.y = fy - 0.05 + (1 - p[i]) * (leaving ? 1.6 : 2.6) * (ev ? 1 : 0);
+    });
+    let last = null; for (const e of events) if (u >= e[0]) last = e;
+    if (!last) last = events[events.length - 1];
+    const since = ((u - last[0]) % PERIOD + PERIOD) % PERIOD;
+    evLbl.d.textContent = last[2] > 0 ? "a file arrives" : "a file leaves";
+    evLbl.d.style.opacity = since < 2.2 ? 1 - ramp(since, 1.6, 2.2) : 0;
+    // arrival: a pulse travels from the file into the hologram
+    const arr = events.find(([te, , d]) => d > 0 && u >= te + 0.3 && u < te + 1.0);
+    if (arr) { const f = ease((u - arr[0] - 0.3) / 0.7), sx = slotX[arr[1]] + 0.4, sy = fy + 0.8; pulse.position.x = sx + (hx - 1.4 - sx) * f; pulse.position.y = sy + (hy - sy) * f; pulse.material.opacity = 1 - ramp(f, 0.8, 1); }
+    else pulse.material.opacity = 0;
+    holo.rotation.z = t * 0.12; holo.rotation.y = 0.35 * Math.sin(t * 0.4);
+    const pos = pts.pos;
+    for (let i = 0; i < N; i++) {
+      const d = dirs[i]; let r = 0.95 + 0.04 * Math.sin(t * 1.5 + i);
+      for (let j = 0; j < 4; j++) { const c = Math.max(0, d.dot(lobes[j])); r += 1.05 * lag[j] * c ** 12; }
+      pos[i * 3] = d.x * r; pos[i * 3 + 1] = d.y * r; pos[i * 3 + 2] = d.z * r;
+    }
+    pts.done();
+    halo.scale.setScalar(1 + 0.04 * Math.sin(t * 1.2));
+  };
+  update.still = 7.6;
+  return update;
+}
+
+// ---------- 1. The caller reads only the labels ----------
+function sceneRead(k) {
+  const g = new THREE.Group(); k.scene.add(g);
+  const caller = k.disc(0.75, "accent", 0.95); caller.position.set(-4.6, 0, 1); g.add(caller);
+  const callerRing = k.ring(1.05, 0.05, "accent", 0.5); callerRing.position.copy(caller.position); g.add(callerRing);
+  k.label("the caller", -4.6, -1.45);
+  const ys = [1.9, 0.95, 0, -0.95, -1.9], cards = [];
+  for (let i = 0; i < ys.length; i++) {
+    const c = new THREE.Group(); c.position.set(3.4, ys[i], 0);
+    const halo = k.rect(3.6, 0.95, "accent", 0); halo.position.z = -0.1;
+    const face = k.rect(3.1, 0.66, "dim", 0.55);
+    const edge = k.outline(3.1, 0.66, "line", 0.8);
+    const l1 = k.rect(1.9, 0.07, "muted", 0.7); l1.position.set(-0.35, 0.1, 0.05);
+    const l2 = k.rect(1.3, 0.07, "muted", 0.45); l2.position.set(-0.65, -0.1, 0.05);
+    c.add(halo, face, edge, l1, l2); g.add(c); cards.push({ c, halo, face });
+  }
+  const beam = k.rect(1, 0.09, "accent", 0.35); beam.position.z = 0.5; g.add(beam);
+  const calledLbl = k.label("called", 6.15, ys[1]);
+  const PERIOD = 11;
+  const update = (t) => {
+    const u = t % PERIOD;
+    // Scan the five labels, then settle on the second one.
+    const scanY = u < 7.5 ? ys[0] + (ys[4] - ys[0]) * (0.5 - 0.5 * Math.cos((u / 7.5) * Math.PI)) : ys[4] + (ys[1] - ys[4]) * ramp(u, 7.5, 8.6);
+    const tx = 1.85, ty = scanY, sx = caller.position.x + 0.8, sy = 0;
+    const dx = tx - sx, dy = ty - sy, len = Math.hypot(dx, dy);
+    beam.scale.x = len; beam.position.set(sx + dx / 2, sy + dy / 2, 0.5); beam.rotation.z = Math.atan2(dy, dx);
+    const chosen = ramp(u, 8.4, 9.2) * (1 - ramp(u, PERIOD - 0.6, PERIOD));
+    cards.forEach((o, i) => {
+      const near = Math.exp(-((ys[i] - scanY) ** 2) / 0.18);
+      o.halo.material.opacity = 0.22 * near + (i === 1 ? 0.45 * chosen : 0);
+      o.face.material.opacity = 0.45 + 0.25 * near;
+    });
+    callerRing.scale.setScalar(1 + 0.05 * Math.sin(t * 1.6));
+    calledLbl.d.style.opacity = chosen;
+    g.rotation.y = 0.05 * Math.sin(t * 0.4);
+  };
+  update.still = 9.5;
+  return update;
+}
+
+// ---------- 2. Writer and reader never touch; they share one store ----------
+function sceneStore(k) {
+  const g = new THREE.Group(); k.scene.add(g);
+  const writer = k.rect(1.3, 1.3, "ink", 0.85); writer.position.set(-5, 0, 0); writer.rotation.z = Math.PI / 4 * 0;
+  const reader = k.rect(1.3, 1.3, "ink", 0.85); reader.position.set(5, 0, 0);
+  const halo = k.disc(1.55, "accent", 0.12); const store = k.disc(1.0, "accent", 0.55); const core = k.disc(0.55, "accent", 0.9);
+  const gap = k.outline(0.01, 0.01, "line", 0); // nothing connects writer to reader
+  g.add(writer, reader, halo, store, core, gap);
+  k.label("writer", -5, -1.2); k.label("shared store", 0, -1.95); k.label("reader", 5, -1.2);
+  const N = 5, lights = [];
+  for (let i = 0; i < N; i++) { const m = k.disc(0.13, "accent", 0, 20); m.position.z = 0.5; g.add(m); lights.push(m); }
+  const PERIOD = 9;
+  const arc = (a, b, f, h) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f + Math.sin(f * Math.PI) * h];
+  const update = (t) => {
+    const u = t % PERIOD;
+    lights.forEach((m, i) => {
+      const d = i * 0.45;
+      const fin = ramp(u, 0.3 + d, 2.3 + d), fout = ramp(u, 4.8 + d, 6.8 + d);
+      let p, o;
+      if (u < 4.6) { p = arc([-4.3, 0], [0, 0], fin, 1.0 - i * 0.35); o = fin > 0 && fin < 1 ? 1 : 0; }
+      else { p = arc([0, 0], [4.3, 0], fout, -0.9 + i * 0.35); o = fout > 0 && fout < 1 ? 1 : 0; }
+      m.position.x = p[0]; m.position.y = p[1]; m.material.opacity = o;
+    });
+    const fill = ramp(u, 0.5, 4.5) * (1 - 0.35 * ramp(u, 8, 9));
+    store.material.opacity = 0.35 + 0.35 * fill;
+    halo.scale.setScalar(1 + 0.06 * Math.sin(t * 1.3)); halo.material.opacity = 0.08 + 0.1 * fill;
+    writer.material.opacity = 0.55 + 0.35 * (u < 4.6 ? 1 : 0.3); reader.material.opacity = 0.55 + 0.35 * (u >= 4.6 ? 1 : 0.3);
+    g.rotation.x = 0.06 * Math.sin(t * 0.35);
+  };
+  update.still = 1.6;
+  return update;
+}
+
+// ---------- 3. Abilities are a matter of presence ----------
+function scenePresence(k) {
+  const fx = -1.6, fy = -0.45;
+  const folder = k.outline(4.4, 2.3, "line", 0.9, true); folder.position.set(fx, fy, 0); k.scene.add(folder);
+  k.label("agents folder", fx, -2.0);
+  const xs = [-3.1, -2.1, -1.1, -0.1], cards = [];
+  xs.forEach((x, i) => {
+    const pair = i === 1 || i === 2;
+    const m = k.rect(0.7, 1.6, pair ? "accent" : "muted", pair ? 0.85 : 0.5); m.position.set(x, fy, 0.2);
+    k.scene.add(m); cards.push({ m, pair, x });
+  });
+  const lampHalo = k.disc(0.62, "ok", 0.2); const lamp = k.disc(0.3, "ok", 1);
+  lampHalo.position.set(fx, 1.75, 0); lamp.position.set(fx, 1.75, 0.1); k.scene.add(lampHalo, lamp);
+  const lampLbl = k.label("remember", fx + 0.85, 1.75, true);
+  const sHalo = k.disc(1.15, "accent", 0.12); const store = k.disc(0.8, "accent", 0.7);
+  sHalo.position.set(4.4, fy, 0); store.position.set(4.4, fy, 0.1); k.scene.add(sHalo, store);
+  k.label("the store stays full", 4.4, -2.0);
+  const PERIOD = 13;
+  const update = (t) => {
+    const u = t % PERIOD;
+    const out = ramp(u, 3, 5) * (1 - ramp(u, 8.5, 10.5));
+    cards.forEach((c, i) => {
+      if (!c.pair) return;
+      c.m.position.y = fy + out * 2.15; c.m.position.x = c.x + out * (i === 1 ? -2.6 : 3.6);
+      c.m.material.opacity = 0.85 - 0.55 * out;
+    });
+    lamp.material.color.set(P.ok).lerp(new THREE.Color(P.dim), out);
+    lampHalo.material.opacity = 0.22 * (1 - out) * (0.85 + 0.15 * Math.sin(t * 2));
+    lampLbl.d.style.opacity = 1 - 0.6 * out;
+    sHalo.scale.setScalar(1 + 0.05 * Math.sin(t * 1.2));
+  };
+  update.still = 7;
+  update.recolor = () => update(lastT.get(update) || update.still);
+  return update;
+}
+const lastT = new Map();
+
+// ---------- 4. One thought is one lap ----------
+function sceneLoop(k) {
+  const R = 2.05, cy = 0;
+  const track = k.ring(R, 0.04, "line", 0.8); track.position.y = cy; k.scene.add(track);
+  const names = ["present", "caller", "writer", "frame", "reader"];
+  const nodes = names.map((n, i) => {
+    const a = Math.PI / 2 - (i / names.length) * TAU;
+    const halo = k.disc(0.42, "accent", 0); const dot = k.disc(0.2, "ink", 0.8);
+    const x = Math.cos(a) * R, y = cy + Math.sin(a) * R;
+    halo.position.set(x, y, 0.1); dot.position.set(x, y, 0.2); k.scene.add(halo, dot);
+    const lx = Math.cos(a) * (R + 0.85) * 1.25, ly = cy + Math.sin(a) * (R + 0.55);
+    k.label(n, lx, ly);
+    return { a, halo };
+  });
+  const pulse = k.disc(0.16, "accent", 1, 24); pulse.position.z = 0.4; k.scene.add(pulse);
+  const tail = k.disc(0.3, "accent", 0.18, 24); tail.position.z = 0.3; k.scene.add(tail);
+  const MAX = 5, blocks = [];
+  for (let i = 0; i < MAX; i++) { const b = k.rect(0.62, 0.17, "accent", 0); b.position.set(0, cy - 0.85 + i * 0.25, 0.2); k.scene.add(b); blocks.push(b); }
+  const LAP = 7;
+  const update = (t) => {
+    const a = Math.PI / 2 - (t / LAP) * TAU;
+    pulse.position.set(Math.cos(a) * R, cy + Math.sin(a) * R, 0.4);
+    const a2 = a + 0.22; tail.position.set(Math.cos(a2) * R, cy + Math.sin(a2) * R, 0.3);
+    nodes.forEach((n) => { let d = Math.abs(((n.a - a) % TAU + TAU) % TAU); d = Math.min(d, TAU - d); n.halo.material.opacity = 0.5 * Math.exp(-(d * d) / 0.12); });
+    // A block lands each time the pulse passes the frame node (3/5 of a lap).
+    const passes = Math.floor((t / LAP) - 0.6) + 1;
+    const shown = ((passes % (MAX + 1)) + (MAX + 1)) % (MAX + 1);
+    const since = ((t / LAP) - 0.6) - Math.floor((t / LAP) - 0.6);
+    blocks.forEach((b, i) => { b.material.opacity = i < shown ? (i === shown - 1 ? 0.8 * ramp(since, 0, 0.12) : 0.8) : 0; });
+  };
+  update.still = LAP * 3.62;
+  return update;
+}
+
+// ---------- Two shapes: a server plus a session, or a file in a folder ----------
+function sceneMcp(k) {
+  const L = -3.6, Y = 1.75;
+  const gL = new THREE.Group(), gR = new THREE.Group(); k.scene.add(gL, gR);
+  k.label("MCP", L, 2.8, false, gL); k.label("RAPP", 3.9, 2.8, false, gR);
+  const divider = k.rect(0.02, 5.6, "line", 0.5); k.scene.add(divider);
+  // left: server process, transport, optional sign-in (dashed), handshake, declared capabilities, a tool ready
+  const server = k.rect(0.7, 0.7, "ink", 0); server.position.set(-6.1, Y, 0.2);
+  const gear = k.ring(0.55, 0.08, "muted", 0); gear.position.set(-6.1, Y, 0.1);
+  const host = k.disc(0.34, "ink", 0); host.position.set(-1.1, Y, 0.2);
+  const wire = k.rect(1, 0.05, "line", 0.9); wire.position.set(-6.1, Y, 0);
+  const gate = new THREE.Group(); gate.position.set(-2.8, Y, 0.3);
+  const dashes = [-0.36, -0.12, 0.12, 0.36].map((y) => { const d = k.rect(0.1, 0.14, "muted", 0); d.position.y = y; gate.add(d); return d; });
+  const ball = k.disc(0.13, "accent", 0, 20); ball.position.set(-1.1, Y, 0.4);
+  gL.add(server, gear, host, wire, gate, ball);
+  const lServer = k.label("server", -6.1, 1.0, false, gL), lHost = k.label("host", -1.1, 1.0, false, gL);
+  const lWire = k.label("stdio / HTTP", -3.95, 1.0, false, gL), lGate = k.label("sign-in (optional)", -2.55, 2.3, true, gL);
+  const lShake = k.label("initialize", -3.6, 0.35, false, gL);
+  const capY = -0.95;
+  const glow = k.rect(3.0, 0.7, "accent", 0); const bar = k.rect(2.8, 0.56, "dim", 0); const edge = k.outline(2.8, 0.56, "line", 0);
+  glow.position.set(L, capY, 0); bar.position.set(L, capY, 0.1); edge.position.set(L, capY, 0.2); gL.add(glow, bar, edge);
+  const lCaps = k.label("declared capabilities", L, capY + 0.65, false, gL), lTools = k.label("tools", L, capY, false, gL);
+  // right: one file drops into the folder and is live on the next call
+  const fx = 3.9, fy = -1.15, fileX = 4.5, fileY = fy - 0.15;
+  const folder = k.outline(4.2, 2.0, "line", 0.9, true); folder.position.set(fx, fy, 0); gR.add(folder);
+  [2.6, 3.5].forEach((x) => { const c = k.rect(0.7, 1.4, "muted", 0.5); c.position.set(x, fileY, 0.1); gR.add(c); });
+  const fileHalo = k.rect(1.0, 1.7, "accent", 0); fileHalo.position.set(fileX, fileY, 0.15);
+  const file = k.rect(0.7, 1.4, "accent", 0); const streak = k.rect(0.16, 3.2, "accent", 0);
+  gR.add(fileHalo, streak, file);
+  const flash = k.ring(0.9, 0.06, "accent", 0); flash.position.set(fileX, fileY, 0.3); gR.add(flash);
+  const lampHalo = k.disc(0.42, "ok", 0); const lamp = k.disc(0.2, "ok", 0);
+  lampHalo.position.set(2.0, 1.0, 0); lamp.position.set(2.0, 1.0, 0.1); gR.add(lampHalo, lamp);
+  const lLive = k.label("live on the next call", 2.45, 1.0, true, gR); k.label("agents folder", fx, -2.45, false, gR);
+  const lFile = k.label("one .py file", fileX, -0.3, false, gR);
+  const call = k.disc(0.12, "accent", 0, 20); call.position.z = 0.4; gR.add(call);
+  const lChat = k.label("/chat", 6.0, 2.05, false, gR);
+  let dropH = 4.6, streakOff = 2.2;
+  const PERIOD = 14;
+  // calls start once both sides are ready, one every 1.2 s, on both sides at once
+  const callPhase = (u) => { if (u < 10.8 || u >= 13.2) return -1; const ph = (u - 10.8) % 1.2; return ph < 0.8 ? ph / 0.8 : -1; };
+  const update = (t) => {
+    const u = t % PERIOD, out = 1 - ramp(u, 13.2, 14), show = (a, b) => ramp(u, a, b) * out;
+    // left
+    const sv = show(0.3, 1.0); server.material.opacity = 0.85 * sv; gear.material.opacity = 0.7 * sv; gear.rotation.z = t * 1.4;
+    host.material.opacity = 0.85 * sv; lServer.d.style.opacity = sv; lHost.d.style.opacity = sv;
+    const w = ramp(u, 1.2, 2.5); wire.scale.x = Math.max(0.001, 5.0 * w); wire.position.x = -6.1 + 2.5 * w; wire.material.opacity = 0.9 * out;
+    lWire.d.style.opacity = show(1.6, 2.5);
+    const gUp = show(2.6, 3.2), gOpen = ramp(u, 3.8, 4.4);
+    dashes.forEach((d) => (d.material.opacity = 0.6 * gUp * (1 - 0.5 * gOpen))); gate.position.y = Y + gOpen * 0.75;
+    lGate.d.style.opacity = 0.75 * gUp * (1 - 0.4 * gOpen);
+    const legs = [[4.6, 5.6, "initialize (once per session)", -1.1, -6.1], [5.6, 6.6, "capabilities", -6.1, -1.1], [6.6, 7.6, "initialized", -1.1, -6.1]];
+    let shake = 0, word = u >= 10.8 ? "tools/call" : "initialize";
+    for (const [a, b, wd, x0, x1] of legs) if (u >= a && u < b) { const f = ease((u - a) / (b - a)); ball.position.x = x0 + (x1 - x0) * f; ball.position.y = Y + Math.sin(f * Math.PI) * 0.35; shake = 1; word = wd; }
+    // once both sides are ready, each answers the same calls at the same pace
+    const cl = callPhase(u);
+    if (cl >= 0) { const f = ease(cl); ball.position.x = -1.1 + (-6.1 + 1.1) * f; ball.position.y = Y + Math.sin(f * Math.PI) * 0.25; word = "tools/call"; }
+    ball.material.opacity = shake || (cl >= 0 ? 1 - ramp(cl, 0.75, 1) : 0); lShake.d.textContent = word; lShake.d.style.opacity = shake || (u >= 10.8 && u < 13.2 ? out : 0);
+    const cv = show(8.0, 8.6); bar.material.opacity = 0.6 * cv; edge.material.opacity = 0.8 * cv; lTools.d.style.opacity = cv; lCaps.d.style.opacity = 0.8 * cv;
+    const ready = show(10.0, 10.6); glow.material.opacity = 0.35 * ready * (0.85 + 0.15 * Math.sin(t * 3));
+    // right
+    // the file arrives so that both sides reach ready together
+    const D0 = 8.8, D1 = 9.2;
+    const drop = ramp(u, D0, D1), landed = u >= D1 ? 1 : 0;
+    file.position.set(fileX, fileY + (1 - drop * drop) * dropH, 0.2); file.material.opacity = (u >= D0 ? 0.9 : 0) * out;
+    streak.position.set(fileX, file.position.y + streakOff, 0.15); streak.material.opacity = u >= D0 && u < D1 + 0.15 ? 0.45 * (1 - ramp(u, D1 - 0.05, D1 + 0.15)) : 0;
+    const f2 = ramp(u, D1, D1 + 0.7); flash.scale.setScalar(0.6 + 1.2 * f2); flash.material.opacity = landed ? 0.6 * (1 - f2) : 0;
+    const live = landed * show(10.0, 10.6); lamp.material.opacity = live; lampHalo.material.opacity = 0.25 * live * (0.85 + 0.15 * Math.sin(t * 2));
+    lLive.d.style.opacity = live; lFile.d.style.opacity = show(D1 + 0.1, D1 + 0.5); lChat.d.style.opacity = show(10.4, 10.8);
+    const c = cl;
+    if (c >= 0) { const f = ease(c); call.position.x = 6.0 + (fileX + 0.2 - 6.0) * f; call.position.y = 1.75 + (fileY + 0.7 - 1.75) * f; }
+    call.material.opacity = c >= 0 ? 1 - ramp(c, 0.75, 1) : 0;
+    const hit = u >= 10.8 && u < 13.2 ? Math.max(0, 1 - Math.abs(((u - 10.8) % 1.2) - 0.85) / 0.35) : 0;
+    fileHalo.material.opacity = 0.3 * hit * out;
+  };
+  // On a narrow screen the two sides stack: MCP above, RAPP below, divided by a horizontal rule.
+  update.fit = (aspect) => (aspect < 1.2 ? { halfW: 3.55, narrow: true } : { halfW: HALF_W, narrow: false });
+  update.layout = (narrow) => {
+    gL.position.set(narrow ? 3.65 : 0, narrow ? 2.6 : 0, 0);
+    gR.position.set(narrow ? -3.9 : 0, narrow ? -3.0 : 0, 0);
+    divider.rotation.z = narrow ? Math.PI / 2 : 0; divider.scale.y = narrow ? 1.2 : 1; divider.position.y = narrow ? 0.05 : 0;
+    dropH = narrow ? 2.5 : 4.6; streakOff = narrow ? 1.4 : 2.2; streak.scale.y = narrow ? 0.45 : 1;
+  };
+  update.still = 12.1;
+  return update;
+}
+const SCENES = { holo: sceneHolo, read: sceneRead, store: sceneStore, presence: scenePresence, loop: sceneLoop, mcp: sceneMcp };
+
+function resize(s) {
+  const w = s.el.clientWidth, h = s.el.clientHeight;
+  if (!w || !h) return;
+  s.renderer.setSize(w, h, false);
+  const fit = s.update.fit ? s.update.fit(w / h) : { halfW: HALF_W, narrow: false };
+  if (s.update.layout) s.update.layout(fit.narrow);
+  const hh = fit.halfW * (h / w);
+  Object.assign(s.cam, { left: -fit.halfW, right: fit.halfW, top: hh, bottom: -hh });
+  s.cam.updateProjectionMatrix();
+  s.w = w; s.h = h;
+}
+function draw(s, t) {
+  s.update(t); lastT.set(s.update, t);
+  s.renderer.render(s.scene, s.cam);
+  for (const l of s.labels) {
+    const p = l.v.clone(); if (l.g) p.add(l.g.position); p.project(s.cam);
+    l.d.style.left = ((p.x * 0.5 + 0.5) * 100).toFixed(2) + "%";
+    l.d.style.top = ((-p.y * 0.5 + 0.5) * 100).toFixed(2) + "%";
+  }
+}
+function still(s) { draw(s, s.update.still); }
+
+function init() {
+  for (const el of document.querySelectorAll(".stage[data-scene]")) {
+    const build = SCENES[el.dataset.scene];
+    if (!build) continue;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" }); }
+    catch { continue; } // no WebGL: the plain-text fallback stays visible
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+    renderer.domElement.setAttribute("aria-hidden", "true");
+    el.prepend(renderer.domElement);
+    const s = { el, renderer, scene: new THREE.Scene(), cam: new THREE.OrthographicCamera(-7, 7, 3, -3, 0.1, 100), mats: [], labels: [], t: 0, visible: false };
+    s.cam.position.set(0, 0, 20);
+    s.update = build(kit(s));
+    el.classList.add("live");
+    stages.push(s);
+    resize(s); still(s);
+  }
+  const ro = new ResizeObserver((entries) => { for (const e of entries) { const s = stages.find((x) => x.el === e.target); if (s) { resize(s); draw(s, reduce.matches ? s.update.still : s.t); } } });
+  const io = new IntersectionObserver((entries) => { for (const e of entries) { const s = stages.find((x) => x.el === e.target); if (s) s.visible = e.isIntersecting; } kick(); }, { rootMargin: "80px" });
+  for (const s of stages) { ro.observe(s.el); io.observe(s.el); }
+  reduce.addEventListener("change", () => { stages.forEach(still); kick(); });
+  document.addEventListener("visibilitychange", kick);
+  scheme.addEventListener("change", () => {
+    if (!new URLSearchParams(location.search).get("scoutTheme")) root.setAttribute("data-theme", scheme.matches ? "dark" : "light");
+    recolor();
+  });
+  kick();
+}
+function recolor() {
+  P = readPalette();
+  for (const s of stages) { for (const { m, role } of s.mats) m.color.set(P[role]); draw(s, reduce.matches ? s.update.still : s.t); }
+}
+
+let running = false, last = 0;
+function kick() {
+  const want = !reduce.matches && !document.hidden && stages.some((s) => s.visible);
+  if (want && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+}
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  let any = false;
+  if (!reduce.matches && !document.hidden) {
+    for (const s of stages) { if (!s.visible) continue; any = true; s.t += dt; draw(s, s.t); }
+  }
+  if (any) requestAnimationFrame(frame); else running = false;
+}
+
+init();
+</script>
+</body>
+</html>

@@ -220,8 +220,12 @@ thought contract as a tool; the two are different shapes for different jobs.</p>
 <h2>2&nbsp;·&nbsp;Thought contracts</h2>
 <p>Living Holograms defined the lens on top of the signed records and chains of rapp/1 <a href="#ref-2">[2]</a>
 and Frame Chains <a href="#ref-1">[1]</a>, whose bytes and rules this paper leaves unchanged. A lens is
-one-sided. It says what the caller must supply, but not how the result comes back to the next caller. A
-<b>thought contract</b> is the two-sided form.</p>
+an <code>agent.py</code> that is designed freedom, with the chaos that freedom brings rejected: the caller's
+parameters are the mutation, chosen freely from whatever context the caller has loaded, and
+<code>perform()</code> deterministically makes sure the frame is viable with that input, refusing it, with
+the reason, when it is not. A lens is one-sided. It says what the caller must supply and refuses what is
+not viable, but not how the result comes back to the next caller. A <b>thought contract</b> is the
+two-sided form.</p>
 <p>The Brainstem agent shape makes this work. A RAPP agent is a single Python file with a description, a
 JSON-Schema parameter block in which every field is described, and a <code>perform()</code> method
 <a href="#ref-4">[4]</a>. The base class also defines an optional <code>system_context()</code> method that
